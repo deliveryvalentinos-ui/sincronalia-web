@@ -101,3 +101,5 @@ footer:not(.sub-footer) p,footer:not(.sub-footer)>div,footer:not(.sub-footer) sp
 @media(max-width:800px){.contact{background:linear-gradient(180deg,#281D48f5 0%,#281D48ee 100%),url(/cocina-en-produccion.jpg) center/cover no-repeat,var(--violet)}}
 
 .reg-google{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 6px}.reg-google .reg-hint{text-align:center;max-width:420px}.reg-or{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;color:var(--muted);font-size:12px}.reg-or:before,.reg-or:after{content:"";flex:1;height:1px;background:var(--line)}.reg-done .btn{display:inline-flex;background:var(--violet);color:#fff}
+
+.founder{max-width:900px;padding-top:70px;padding-bottom:30px}.founder h2{margin-bottom:24px}.founder h2 em{color:#5e4c80}.founder p:not(.eyebrow){font-size:17px;max-width:640px;color:var(--ink);margin:0 0 16px}.founder .actions{margin-top:26px}@media(max-width:520px){.founder{padding-top:45px}.founder p:not(.eyebrow){font-size:16px}}
