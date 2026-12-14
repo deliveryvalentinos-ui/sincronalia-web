@@ -2,6 +2,20 @@
   "use strict";
   var API = "https://cheflogic-pruebas.onrender.com/api/public";
   var $ = function (s) { return document.querySelector(s); };
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
+  function track(n) { try { if (window.umami && umami.track) umami.track(n); } catch (e) {} }
+  // Despierta el servidor (Render) mientras la persona rellena el formulario.
+  try { fetch("https://cheflogic-pruebas.onrender.com/api/public/health", { mode: "no-cors", cache: "no-store" }).catch(function () {}); } catch (e) {}
+  track(inApp ? "registro-vista-navegador-interno" : "registro-vista");
+  if (inApp) {
+    var gbk = $("#g-block"), nt = $("#inapp-note");
+    if (gbk) gbk.hidden = true;
+    if (nt) nt.hidden = false;
+  }
+  var started = false;
+  document.addEventListener("focusin", function (e) {
+    if (!started && e.target && e.target.closest && e.target.closest("#reg-form")) { started = true; track("registro-form-iniciado"); }
+  });
 
   function show(el, msg, kind) {
     el.textContent = msg;
@@ -44,7 +58,7 @@
         pw.focus();
         return;
       }
-      if (!$("#terms").checked || !$("#privacy").checked) {
+      if (!$("#terms").checked) {
         show(msg, "Debes aceptar las condiciones y la política de privacidad para continuar.", "err");
         return;
       }
@@ -66,7 +80,7 @@
         return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; });
       }).then(function (r) {
         if (r.res.status === 202) {
-          if (window.umami && umami.track) umami.track("registro-enviado");
+          track("registro-enviado");
           form.hidden = true;
           $("#reg-done").hidden = false;
           $("#reg-done-email").textContent = body.email;
